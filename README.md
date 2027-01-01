@@ -295,6 +295,16 @@ Safety is the default: `launch post` previews unless you pass `--live`, every po
 
 It keeps its own toolchain (`cd launch && npm ci && npm run build && npm test`, Node 24), gated by the `launch` job in CI. Full docs: [launch/README.md](launch/README.md); provider setup guides in [launch/docs/](launch/docs/).
 
+## Optional: approve risky commands first
+
+`/marketing` and `/launch` are long Claude Code runs that use your terminal. [DashClaw](https://github.com/ucsandman/DashClaw), also by Wes Sander, can check Claude Code's commands before they run. A new install holds a short list, such as `rm -rf ~` and `git push --force origin main`, until you approve them. If you don't answer, the command doesn't run.
+
+```powershell
+npx dashclaw up
+```
+
+That starts DashClaw on your own computer and offers to connect Claude Code. It's open source. It does not review your posts, so keep using the previews and approvals described above.
+
 ## License
 
 MIT
