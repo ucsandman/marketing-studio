@@ -120,7 +120,7 @@ to `.env` there if you have a Blender path or an ElevenLabs key.
 ### From source
 
 ```bash
-git clone git@github.com:ucsandman/marketing-studio.git
+git clone https://github.com/ucsandman/marketing-studio.git
 cd marketing-studio
 python launch.py --bootstrap    # installs studio + capture deps, then checks the toolchain
 npm --prefix feeders/diagram ci # optional diagram feeder
