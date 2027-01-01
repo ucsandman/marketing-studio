@@ -17,4 +17,4 @@ Lives inside marketing-studio as its own package; the `/launch` skill is `../ski
 - **Per-target state** lives in `<target>/.launch/` via `LaunchStore` (`src/state.ts`) — don't read/write those files directly.
 - **Idempotency**: posting consults the ledger (`store.has(key)`) before any network call; completed posts append a `LedgerEntry`.
 - **Errors**: corrupted state files throw `CorruptedStateError` with the file path; CLI commands exit non-zero with a one-line message, no stack-trace vomit.
-- **Credential split**: social API keys come from `.env` (template: `.env.example`). DashClaw infra (domain/Vercel/Stripe/Resend/Twilio/DNS) is MCP-only — the CLI never holds those credentials.
+- **Credential split**: social API keys come from `.env` (template: `.env.example`). offlocal infra (domain/Vercel/Stripe/Resend/Twilio/DNS) is MCP-only — the CLI never holds those credentials.

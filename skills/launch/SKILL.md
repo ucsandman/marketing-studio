@@ -8,7 +8,7 @@ description: Take a developed project end-to-end through launch — domain, host
 You are orchestrating a product launch using two layers:
 
 - **CLI (`launch/`, package `@marketing-studio/launch`)** — everything deterministic: state, validation, posting providers, research fetchers, payload rendering. Run it as `node "${CLAUDE_SKILL_DIR}/../../launch/dist/index.js" <cmd>` (or `launch <cmd>` if linked) -- the CLI lives in `${CLAUDE_SKILL_DIR}/../../launch`.
-- **This session** — everything generative or credentialed-through-MCP: DashClaw infra calls, WebSearch synthesis, draft copywriting, and the approval gates. The CLI never holds DashClaw credentials and never sends email/SMS.
+- **This session** — everything generative or credentialed-through-MCP: offlocal infra calls, WebSearch synthesis, draft copywriting, and the approval gates. The CLI never holds offlocal credentials and never sends email/SMS.
 
 Honesty rule: each step below is labeled **[CLI]** or **[session]**. Don't do session work by shelling out, and don't reimplement CLI work inline.
 
@@ -26,9 +26,9 @@ launch init <dir> --domain <domain> --price <price> [--name --tagline --audience
 
 Pull flag values from the conversation. Read back `<dir>/.launch/launch.config.json` and confirm the summary with the user. Re-run with `--force` if they correct anything.
 
-### 2. DashClaw setup [session]
+### 2. offlocal setup [session]
 
-1. `select_project` (or `create_project` if this product has no DashClaw project yet).
+1. `select_project` (or `create_project` if this product has no offlocal project yet).
 2. `create_launch` with `declared_stack` from the config — typically `["domain", "vercel", "stripe", "resend"]`.
 3. `preflight_launch` — validates every provider token BEFORE any money is spent. If it fails, STOP and present a remediation table (provider → failing check → fix); do not proceed to spend steps.
 
@@ -120,8 +120,8 @@ launch notify <dir> --channel sms --dry-run
 launch status <dir>
 ```
 
-Skip every DashClaw spend step during rehearsal (no `purchase_domain`, no live Stripe). The rehearsal is green when every command exits 0 and the drafts pass validation.
+Skip every offlocal spend step during rehearsal (no `purchase_domain`, no live Stripe). The rehearsal is green when every command exits 0 and the drafts pass validation.
 
 ## Credentials
 
-Social API keys live in the engine repo's `.env` (template: `.env.example`, per-provider setup cost/time guides in `docs/setup-<provider>.md`, launch-day checklist in `docs/launch-runbook.md`). DashClaw infra credentials live with the DashClaw MCP server — this skill calls the tools, the CLI never sees those secrets.
+Social API keys live in the engine repo's `.env` (template: `.env.example`, per-provider setup cost/time guides in `docs/setup-<provider>.md`, launch-day checklist in `docs/launch-runbook.md`). offlocal infra credentials live with the offlocal MCP server — this skill calls the tools, the CLI never sees those secrets.
