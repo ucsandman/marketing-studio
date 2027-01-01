@@ -8,7 +8,7 @@ Facebook, Reddit, Google Search Console, Bing Webmaster Tools, Bluesky and YouTu
 Hacker News and Product Hunt assisted. Posting is dry-run unless `--live`.
 
 The CLI produces validated payloads and assisted-launch artifacts; the `/launch` skill
-(`../skills/launch/SKILL.md`) orchestrates DashClaw MCP tools (domain, Vercel,
+(`../skills/launch/SKILL.md`) orchestrates offlocal MCP tools (domain, Vercel,
 Stripe, Resend, Twilio, DNS) and does the generative work (research synthesis,
 copywriting) in-session. Everything defaults to dry-run; nothing is purchased or posted
 without explicit approval gates.
@@ -55,7 +55,7 @@ Guide with screenshots: [docs/ui-dashboard.md](docs/ui-dashboard.md).
 
 Per-target state lives in `<target>/.launch/` (config, research briefs, drafts,
 posted-ledger, rendered artifacts). Social API credentials go in `.env` (template:
-`.env.example`); DashClaw infra credentials live with the DashClaw MCP server, never in
+`.env.example`); offlocal infra credentials live with the offlocal MCP server, never in
 this repo.
 
 ## Commands
@@ -66,7 +66,7 @@ this repo.
 | `launch research <dir>` | per-platform algorithm briefs, static 2026 base + keyless live fetchers (`--offline --platform --check`) |
 | `launch copy <dir>` | `--scaffold` draft skeletons, `--validate` hard-rule checks (exit 1 on violations) |
 | `launch post <dir>` | post via API or assisted flow (`--platform --all --live --assist --force --kit`; dry-run by default, `--dry-run` kept for compatibility), idempotent via posted-ledger |
-| `launch notify <dir>` | render email/SMS artifacts + DashClaw-ready payloads, consent-enforced (`--channel email\|sms --dry-run`) |
+| `launch notify <dir>` | render email/SMS artifacts + offlocal-ready payloads, consent-enforced (`--channel email\|sms --dry-run`) |
 | `launch doctor` | provider table: mode (api/assist/blocked) + credential health + fix hints (`--json`) |
 | `launch status <dir>` | config, brief freshness, draft states, ledger, remaining steps |
 | `launch stats <dir>` | read-only Product Hunt votes/comments (`--platform producthunt --slug`) |

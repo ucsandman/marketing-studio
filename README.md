@@ -120,7 +120,7 @@ to `.env` there if you have a Blender path or an ElevenLabs key.
 ### From source
 
 ```bash
-git clone git@github.com:ucsandman/marketing-studio.git
+git clone https://github.com/ucsandman/marketing-studio.git
 cd marketing-studio
 python launch.py --bootstrap    # installs studio + capture deps, then checks the toolchain
 npm --prefix feeders/diagram ci # optional diagram feeder
@@ -294,6 +294,16 @@ The design and the measurements are in
 Safety is the default: `launch post` previews unless you pass `--live`, every post consults an idempotency ledger before any network call, videos are refused before upload when they exceed a platform's duration or size cap, and the local dashboard (`launch ui`) binds to 127.0.0.1 with a per-run token and a typed-domain confirmation for live publishing. Social keys come from `launch/.env` (template in `launch/.env.example`); infrastructure credentials (domain, Vercel, Stripe, Resend, Twilio, DNS) never enter this package and are reached only through the offlocal MCP server from the `/launch` skill.
 
 It keeps its own toolchain (`cd launch && npm ci && npm run build && npm test`, Node 24), gated by the `launch` job in CI. Full docs: [launch/README.md](launch/README.md); provider setup guides in [launch/docs/](launch/docs/).
+
+## Optional: approve risky commands first
+
+`/marketing` and `/launch` are long Claude Code runs that use your terminal. [DashClaw](https://github.com/ucsandman/DashClaw), also by Wes Sander, can check Claude Code's commands before they run. A new install holds a short list, such as `rm -rf ~` and `git push --force origin main`, until you approve them. If you don't answer, the command doesn't run.
+
+```powershell
+npx dashclaw up
+```
+
+That starts DashClaw on your own computer and offers to connect Claude Code. It's open source. It does not review your posts, so keep using the previews and approvals described above.
 
 ## License
 
